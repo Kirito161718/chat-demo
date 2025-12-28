@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>发布话题</title>
+    <style>
+        body { font-family: sans-serif; padding: 40px; background: #f9f9f9; }
+        .box { max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; }
+        input, textarea { width: 100%; margin: 10px 0; padding: 10px; border: 1px solid #ddd; box-sizing: border-box; }
+        textarea { height: 150px; }
+        button { padding: 10px 20px; background: #1890ff; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h2>发布新话题</h2>
+    <form th:action="@{/chat/add}" method="post">
+        <label>标题</label>
+        <input type="text" name="title" required>
+
+        <label>内容</label>
+        <textarea name="content" required></textarea>
+
+        <button type="submit">发布</button>
+        <a th:href="@{/chat/list}" style="margin-left: 10px; color: #666;">取消</a>
+    </form>
+</div>
+</body>
+</html>

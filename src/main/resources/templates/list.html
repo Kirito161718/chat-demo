@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>话题广场</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; padding: 20px; background: #f9f9f9; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .card { background: white; padding: 15px; border-radius: 5px; margin-bottom: 10px; border-left: 4px solid transparent; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .card:hover { border-left-color: #1890ff; }
+        a { text-decoration: none; color: #333; }
+        .btn { padding: 8px 15px; background: #1890ff; color: white; border-radius: 4px; }
+        .btn-red { background: #ff4d4f; }
+        .meta { color: #888; font-size: 12px; margin-top: 5px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div>
+            <h1>话题广场</h1>
+            <!-- 获取 session 中的对象 -->
+            <span th:text="'当前用户: ' + ${session.currentUser.username}"></span>
+        </div>
+        <div>
+            <!-- @{...} 是 Thymeleaf 的链接语法 -->
+            <a th:href="@{/chat/add}" class="btn">+ 发布话题</a>
+            <a th:href="@{/logout}" class="btn btn-red">退出</a>
+        </div>
+    </div>
+
+    <!-- th:each 循环 -->
+    <div class="card" th:each="t : ${topicList}">
+        <h3>
+            <!-- 拼接参数 id -->
+            <a th:href="@{/chat/detail(id=${t.id})}" th:text="${t.title}">标题</a>
+        </h3>
+        <div class="meta">
+            <!-- #dates 是日期工具类 -->
+            楼主: <span th:text="${t.author}"></span> |
+            时间: <span th:text="${#dates.format(t.createTime, 'yyyy-MM-dd HH:mm')}"></span> |
+            回复: <span th:text="${t.replies.size()}"></span>
+        </div>
+    </div>
+</div>
+</body>
+</html>
